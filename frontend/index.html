@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24452e">
+  <title>AgroFarm | Crop marketplace</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <section class="auth-page" id="auth-section">
+      <header class="site-brand" aria-label="AgroFarm">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>AgroFarm</span>
+      </header>
+
+      <div class="auth-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">GROWN LOCALLY, SOLD DIRECTLY</p>
+          <h1>Sell your harvest.<br>Buy fresh crops.</h1>
+          <p class="hero-description">
+            Connect local crop growers with buyers and track produce prices across the marketplace.
+          </p>
+          <div class="hero-note">
+            <span class="hero-note-icon" aria-hidden="true">✦</span>
+            <span>Fresh from the field. Ready for market.</span>
+          </div>
+        </div>
+
+        <section class="auth-card" aria-labelledby="auth-title">
+          <p class="card-kicker">WELCOME TO AGROFARM</p>
+          <h2 id="auth-title">Your crop marketplace awaits</h2>
+          <p class="card-intro">Sign in or join to buy and sell crops.</p>
+
+          <div class="tabs" role="tablist" aria-label="Account options">
+            <button id="login-tab" class="tab active" type="button" role="tab"
+                    aria-selected="true" aria-controls="login-form">Log in</button>
+            <button id="register-tab" class="tab" type="button" role="tab"
+                    aria-selected="false" aria-controls="register-form">Register</button>
+          </div>
+
+          <form class="auth-form" id="login-form">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" required
+                   autocomplete="username" placeholder="Enter your username">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" required
+                   autocomplete="current-password" placeholder="Enter your password">
+            <button class="primary-button" type="submit">Log in <span aria-hidden="true">→</span></button>
+          </form>
+
+          <form class="auth-form" id="register-form" hidden>
+            <label for="register-username">Username</label>
+            <input id="register-username" name="username" required minlength="3"
+                   maxlength="80" autocomplete="username" placeholder="Choose a username">
+
+            <label for="register-password">Password</label>
+            <input id="register-password" name="password" type="password" required minlength="8"
+                   maxlength="200" autocomplete="new-password" placeholder="At least 8 characters">
+
+            <label for="register-role">I am joining as a</label>
+            <select id="register-role" name="role" required>
+              <option value="farmer">Farmer / crop seller</option>
+              <option value="buyer">Crop buyer</option>
+            </select>
+
+            <label for="register-location">Location</label>
+            <input id="register-location" name="location" required maxlength="200"
+                   autocomplete="address-level2" placeholder="Town, county or region">
+
+            <label for="register-contact">Contact number or email</label>
+            <input id="register-contact" name="contact" required maxlength="80"
+                   autocomplete="tel" placeholder="How crop buyers or sellers can reach you">
+
+            <button class="primary-button" type="submit">Create account <span aria-hidden="true">→</span></button>
+          </form>
+
+          <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+          <p class="privacy-note"><span aria-hidden="true">●</span> Crop marketplace admin accounts are created separately.</p>
+        </section>
+      </div>
+      <footer class="auth-footer">Helping growers bring every harvest to market.</footer>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <aside class="sidebar">
+        <a class="site-brand sidebar-brand" href="/" aria-label="AgroFarm dashboard">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>AgroFarm</span>
+        </a>
+        <p class="sidebar-caption">CROP MARKET</p>
+        <nav class="side-nav" aria-label="Dashboard">
+          <button class="nav-item active" type="button" data-view="products">
+            <span class="nav-icon" aria-hidden="true">▦</span> Crop listings
+          </button>
+          <button class="nav-item" type="button" data-view="prices">
+            <span class="nav-icon" aria-hidden="true">▤</span> Crop prices
+          </button>
+          <button class="nav-item" type="button" data-view="orders">
+            <span class="nav-icon" aria-hidden="true">▣</span> Crop orders
+          </button>
+          <button class="nav-item farmer-only" id="list-product-nav" type="button" data-view="listing" hidden>
+            <span class="nav-icon" aria-hidden="true">＋</span> List a crop
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="profile-chip">
+            <span class="profile-avatar" id="profile-avatar">A</span>
+            <span class="profile-text">
+              <strong id="profile-name">AgroFarm user</strong>
+              <small id="profile-role">Crop buyer</small>
+            </span>
+          </div>
+          <button class="nav-item logout-nav" id="logout-button" type="button">
+            <span class="nav-icon" aria-hidden="true">↪</span> Log out
+          </button>
+        </div>
+      </aside>
+
+      <div class="dashboard-main">
+        <header class="topbar">
+          <div>
+            <p class="section-kicker">YOUR CROP MARKET</p>
+            <h1 id="page-title">Crop listings</h1>
+          </div>
+          <p class="topbar-location" id="profile-location"></p>
+        </header>
+
+        <div class="view-content">
+          <section class="dashboard-view" id="products-view">
+            <div class="market-banner">
+              <div>
+                <p class="eyebrow">FROM LOCAL FIELDS TO YOUR TABLE</p>
+                <h2>Fresh crops, sold by growers.</h2>
+                <p>Discover locally grown fruits, vegetables, grains, and more.</p>
+              </div>
+            </div>
+            <div class="section-toolbar">
+              <div>
+                <p class="section-kicker">CROPS AVAILABLE NOW</p>
+                <h2>Fresh crop listings</h2>
+              </div>
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <span class="visually-hidden">Search crop listings</span>
+                <input id="product-search" type="search" placeholder="Search crops...">
+              </label>
+            </div>
+            <div class="product-grid" id="product-list" aria-live="polite"></div>
+          </section>
+
+          <section class="dashboard-view" id="prices-view" hidden>
+            <div class="page-intro">
+              <p class="section-kicker">CROP MARKET INSIGHTS</p>
+              <h2>Crop price trends</h2>
+              <p>Compare crop asking prices over time. Each point is a crop listing, and new listings appear automatically.</p>
+            </div>
+            <div class="chart-card">
+              <div class="chart-heading">
+                <div>
+                  <h3>Crop asking prices</h3>
+                  <p>Line graphs show listed prices for each crop by listing date.</p>
+                </div>
+                <span class="chart-unit">KES</span>
+              </div>
+              <div class="price-chart product-grid" id="price-chart" aria-live="polite"></div>
+              <button class="price-listing-link" id="list-crop-from-prices" type="button" hidden>
+                + Add a crop listing
+              </button>
+            </div>
+          </section>
+
+          <section class="dashboard-view" id="orders-view" hidden>
+            <div class="page-intro">
+              <p class="section-kicker">CROP ORDER HISTORY</p>
+              <h2>Your crop orders</h2>
+              <p>Review the crops you bought or the orders placed for your harvest.</p>
+            </div>
+            <div class="orders-card">
+              <div class="orders-table-wrap">
+                <table class="orders-table">
+                  <thead>
+                    <tr>
+                      <th>Crop</th>
+                      <th id="buyer-column" hidden>Customer</th>
+                      <th>Order date</th>
+                      <th>Crop quantity</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-list"></tbody>
+                </table>
+              </div>
+              <p class="empty-state" id="orders-empty" hidden>You have no crop orders yet.</p>
+            </div>
+          </section>
+
+          <section class="dashboard-view" id="listing-view" hidden>
+            <div class="page-intro">
+              <p class="section-kicker">SELL YOUR HARVEST</p>
+              <h2>List a crop for sale</h2>
+              <p>List harvested crops only. Farm tools, supplies, and services are not sold here.</p>
+            </div>
+            <form class="listing-form" id="listing-form">
+              <div class="listing-fields">
+                <label>Crop name
+                  <input name="name" required maxlength="160" placeholder="e.g. Tomatoes per kg or maize per bag">
+                  <small>Include the sale unit in the crop name, such as per kg, crate, or bag.</small>
+                </label>
+                <label>Crop type
+                  <select name="crop_category" required>
+                    <option value="" selected disabled>Choose a crop type</option>
+                    <option value="fruit">Fruits</option>
+                    <option value="vegetable">Vegetables</option>
+                    <option value="grain">Grains and cereals</option>
+                    <option value="legume">Legumes and pulses</option>
+                    <option value="root_tuber">Roots and tubers</option>
+                    <option value="herb_spice">Herbs and spices</option>
+                    <option value="other_crop">Other harvested crops</option>
+                  </select>
+                </label>
+                <div class="field-pair">
+                  <label>Price per listed unit (KES)
+                    <input name="price" type="number" min="0.01" step="0.01" required>
+                  </label>
+                  <label>Available crop units
+                    <input name="quantity" type="number" min="0" step="1" required>
+                  </label>
+                </div>
+                <label>Crop photo
+                  <input id="product-photo" name="photo" type="file"
+                         accept="image/jpeg,image/png,image/webp" required>
+                  <small>JPEG, PNG or WebP; maximum file size 5 MB.</small>
+                </label>
+                <button class="primary-button" type="submit">Publish crop listing <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="photo-preview-wrap">
+                <div class="photo-preview" id="photo-preview">
+                  <span class="preview-placeholder" id="preview-placeholder">Crop photo preview</span>
+                  <img id="preview-image" alt="Selected crop preview" hidden>
+                </div>
+                <p>Your crop photo will appear on the listing.</p>
+              </div>
+            </form>
+          </section>
+
+          <p class="dashboard-message" id="dashboard-message" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="order-dialog" id="order-dialog">
+      <form id="order-form">
+        <button class="dialog-close" type="button" id="close-order" aria-label="Close">×</button>
+        <p class="section-kicker">BUY THIS CROP</p>
+        <h2 id="order-product-name">Crop</h2>
+        <p class="dialog-stock" id="order-stock"></p>
+        <label for="order-quantity">Crop units to buy</label>
+        <input id="order-quantity" name="quantity" type="number" min="1" value="1" required>
+        <button class="primary-button" type="submit">Place crop order <span aria-hidden="true">→</span></button>
+      </form>
+    </dialog>
+  </main>
+
+  <script>
+    const authSection = document.getElementById("auth-section");
+    const dashboard = document.getElementById("dashboard");
+    const loginForm = document.getElementById("login-form");
+    const registerForm = document.getElementById("register-form");
+    const authMessage = document.getElementById("auth-message");
+    const dashboardMessage = document.getElementById("dashboard-message");
+    const productList = document.getElementById("product-list");
+    const productSearch = document.getElementById("product-search");
+    const orderDialog = document.getElementById("order-dialog");
+    const apiBaseUrl =
+      (location.protocol === "file:" ||
+        (["localhost", "127.0.0.1"].includes(location.hostname) && location.port !== "8000"))
+        ? "http://127.0.0.1:8000"
+        : "";
+    let accessToken = null;
+    let currentUser = null;
+    let products = [];
+    let selectedProduct = null;
+    let previewUrl = null;
+
+    function apiUrl(path) {
+      return `${apiBaseUrl}${path}`;
+    }
+
+    function assetUrl(path) {
+      if (!path) return apiUrl("/agricultural-background.jpg");
+      if (/^https?:\/\//i.test(path)) return path;
+      return apiUrl(path.startsWith("/") ? path : `/${path}`);
+    }
+
+    async function apiRequest(path, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (accessToken) headers.set("Authorization", `Bearer ${accessToken}`);
+      const response = await fetch(apiUrl(path), { ...options, headers });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.detail || `Request failed (${response.status})`);
+      }
+      return payload;
+    }
+
+    function showAuthForm(mode) {
+      const loginSelected = mode === "login";
+      loginForm.hidden = !loginSelected;
+      registerForm.hidden = loginSelected;
+      document.getElementById("login-tab").classList.toggle("active", loginSelected);
+      document.getElementById("register-tab").classList.toggle("active", !loginSelected);
+      document.getElementById("login-tab").setAttribute("aria-selected", String(loginSelected));
+      document.getElementById("register-tab").setAttribute("aria-selected", String(!loginSelected));
+      authMessage.textContent = "";
+      authMessage.classList.remove("success");
+    }
+
+    document.getElementById("login-tab").addEventListener("click", () => showAuthForm("login"));
+    document.getElementById("register-tab").addEventListener("click", () => showAuthForm("register"));
+
+    async function handleAuth(event, endpoint) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      authMessage.textContent = "Connecting...";
+      authMessage.classList.remove("success");
+
+      try {
+        const result = await apiRequest(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        form.reset();
+
+        if (endpoint === "/users/register") {
+          showAuthForm("login");
+          authMessage.textContent = "Account created. You can now log in.";
+          authMessage.classList.add("success");
+          return;
+        }
+
+        accessToken = result.access_token;
+        currentUser = result.user;
+        openDashboard();
+      } catch (error) {
+        authMessage.textContent = error.message === "Failed to fetch"
+          ? "Cannot reach AgroFarm. Make sure Uvicorn is running at 127.0.0.1:8000."
+          : error.message || "Something went wrong.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    loginForm.addEventListener("submit", event => handleAuth(event, "/users/login"));
+    registerForm.addEventListener("submit", event => handleAuth(event, "/users/register"));
+
+    function openDashboard() {
+      authSection.hidden = true;
+      dashboard.hidden = false;
+      document.getElementById("profile-name").textContent = currentUser.username;
+      document.getElementById("profile-role").textContent =
+        currentUser.role === "buyer" ? "Crop buyer" : currentUser.role === "admin" ? "Administrator" : "Crop seller";
+      document.getElementById("profile-avatar").textContent =
+        (currentUser.username || "A").slice(0, 1).toUpperCase();
+      document.getElementById("profile-location").textContent = currentUser.location || "";
+      const canListCrops = ["farmer", "admin"].includes(currentUser.role);
+      document.getElementById("list-product-nav").hidden = !canListCrops;
+      document.getElementById("list-crop-from-prices").hidden = !canListCrops;
+      navigateTo("products");
+    }
+
+    function navigateTo(viewName) {
+      const viewTitles = {
+        products: "Crop listings",
+        prices: "Crop prices",
+        orders: "Crop orders",
+        listing: "List a crop"
+      };
+      if (viewName === "listing" && !["farmer", "admin"].includes(currentUser?.role)) {
+        viewName = "products";
+      }
+
+      for (const view of document.querySelectorAll(".dashboard-view")) {
+        view.hidden = view.id !== `${viewName}-view`;
+      }
+      for (const button of document.querySelectorAll(".nav-item[data-view]")) {
+        button.classList.toggle("active", button.dataset.view === viewName);
+      }
+      document.getElementById("page-title").textContent = viewTitles[viewName];
+      dashboardMessage.textContent = "";
+
+      if (viewName === "products") loadProducts();
+      if (viewName === "prices") loadPrices();
+      if (viewName === "orders") loadOrders();
+    }
+
+    for (const button of document.querySelectorAll(".nav-item[data-view]")) {
+      button.addEventListener("click", () => navigateTo(button.dataset.view));
+    }
+    document.getElementById("list-crop-from-prices").addEventListener("click", () => navigateTo("listing"));
+
+    const cropCategoryLabels = {
+      fruit: "Fruit",
+      vegetable: "Vegetable",
+      grain: "Grain",
+      legume: "Legume",
+      root_tuber: "Root or tuber",
+      herb_spice: "Herb or spice",
+      other_crop: "Other crop"
+    };
+
+    function formatPrice(value) {
+      const amount = Number(value);
+      return Number.isFinite(amount)
+        ? `KES ${amount.toLocaleString(undefined, { maximumFractionDigits: 2 })}`
+        : "Price unavailable";
+    }
+
+    function renderProducts(searchTerm = "") {
+      const query = searchTerm.trim().toLocaleLowerCase();
+      const filtered = products.filter(product =>
+        String(product.name || "").toLocaleLowerCase().includes(query)
+      );
+      productList.replaceChildren();
+
+      if (!filtered.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = products.length
+          ? "No crop listings match your search."
+          : "No crops are listed for sale yet.";
+        productList.append(empty);
+        return;
+      }
+
+      for (const product of filtered) {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const imageFrame = document.createElement("div");
+        imageFrame.className = "product-image";
+        const image = document.createElement("img");
+        image.alt = product.name ? `${product.name} crop photo` : "Crop photo";
+        image.loading = "lazy";
+        image.src = assetUrl(product.image_url);
+        image.addEventListener("error", () => {
+          image.src = assetUrl("/agricultural-background.jpg");
+        }, { once: true });
+
+        const badge = document.createElement("span");
+        badge.className = "product-badge";
+        badge.textContent = cropCategoryLabels[product.crop_category] || "Crop";
+        imageFrame.append(image, badge);
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+        const name = document.createElement("h3");
+        name.textContent = product.name || "Crop";
+        const details = document.createElement("div");
+        details.className = "product-details";
+        const price = document.createElement("p");
+        price.className = "product-price";
+        price.textContent = formatPrice(product.price);
+        const stock = document.createElement("p");
+        stock.className = "product-stock";
+        stock.textContent = `Available: ${product.quantity ?? 0}`;
+        const sellerMeta = document.createElement("div");
+        sellerMeta.className = "seller-meta";
+        const sellerName = document.createElement("p");
+        sellerName.textContent = `Seller: ${product.seller_name || "Unavailable"}`;
+        const sellerLocation = document.createElement("p");
+        sellerLocation.textContent = `Location: ${product.seller_location || "Not provided"}`;
+        sellerMeta.append(sellerName, sellerLocation);
+        const sellerRating = document.createElement("p");
+        sellerRating.className = "seller-rating";
+        const ratingCount = Number(product.seller_rating_count) || 0;
+        sellerRating.textContent = ratingCount
+          ? `★ ${Number(product.seller_rating_average).toFixed(1)} seller rating (${ratingCount})`
+          : "Seller not rated yet";
+
+        const orderButton = document.createElement("button");
+        orderButton.className = "order-button";
+        orderButton.type = "button";
+        orderButton.textContent = Number(product.quantity) > 0 ? "Buy crop" : "Sold out";
+        orderButton.disabled = Number(product.quantity) <= 0;
+        orderButton.addEventListener("click", () => openOrderDialog(product));
+
+        details.append(price, stock);
+        info.append(name, details, sellerMeta, sellerRating, orderButton);
+        card.append(imageFrame, info);
+        productList.append(card);
+      }
+    }
+
+    async function loadProducts() {
+      productList.replaceChildren();
+      const loading = document.createElement("p");
+      loading.className = "loading-message";
+      loading.textContent = "Loading crop listings...";
+      productList.append(loading);
+
+      try {
+        const data = await apiRequest("/products/");
+        if (!Array.isArray(data)) throw new Error("Unexpected crop listings response.");
+        products = data;
+        renderProducts(productSearch.value);
+      } catch (error) {
+        showDashboardError(productList, error);
+      }
+    }
+
+    productSearch.addEventListener("input", () => renderProducts(productSearch.value));
+
+    function renderPrices(priceRows) {
+      const chart = document.getElementById("price-chart");
+      chart.replaceChildren();
+      if (!priceRows.length) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "No crop prices are available yet. New crop listings will appear here.";
+        chart.append(empty);
+        return;
+      }
+
+      for (const row of priceRows) {
+        const line = document.createElement("div");
+        line.className = "chart-row crop-price-row";
+        const heading = document.createElement("div");
+        heading.className = "chart-row-heading";
+        const name = document.createElement("span");
+        name.className = "chart-product-name";
+        name.textContent = row.name;
+        const category = document.createElement("span");
+        category.className = "crop-category-label";
+        category.textContent = cropCategoryLabels[row.category] || "Crop";
+        const average = document.createElement("strong");
+        average.textContent = `Average ${formatPrice(row.average_price)}`;
+        const cropTitle = document.createElement("div");
+        cropTitle.className = "crop-chart-title";
+        cropTitle.append(name, category);
+        heading.append(cropTitle, average);
+
+        const points = row.points
+          .map(point => ({ date: new Date(point.created_at), price: Number(point.price) }))
+          .filter(point => Number.isFinite(point.price) && Number.isFinite(point.date.getTime()));
+        if (!points.length) continue;
+
+        const svgNamespace = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNamespace, "svg");
+        const width = 360;
+        const height = 150;
+        const padding = { top: 10, right: 10, bottom: 28, left: 46 };
+        const plotWidth = width - padding.left - padding.right;
+        const plotHeight = height - padding.top - padding.bottom;
+        const prices = points.map(point => point.price);
+        const lowPrice = Math.min(...prices);
+        const highPrice = Math.max(...prices);
+        const pricePadding = highPrice === lowPrice
+          ? Math.max(Math.abs(highPrice) * 0.1, 1)
+          : (highPrice - lowPrice) * 0.12;
+        const minPrice = Math.max(0, lowPrice - pricePadding);
+        const maxPrice = highPrice + pricePadding;
+        const priceRange = maxPrice - minPrice || 1;
+        const coordinates = points.map((point, index) => ({
+          x: padding.left + (points.length === 1 ? plotWidth / 2 : index * plotWidth / (points.length - 1)),
+          y: padding.top + (maxPrice - point.price) / priceRange * plotHeight,
+          point
+        }));
+
+        svg.setAttribute("class", "price-line-chart");
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", `${row.name} crop listing prices over time`);
+
+        for (let tick = 0; tick <= 4; tick += 1) {
+          const y = padding.top + tick * plotHeight / 4;
+          const value = maxPrice - tick * priceRange / 4;
+          const gridline = document.createElementNS(svgNamespace, "line");
+          gridline.setAttribute("class", "chart-gridline");
+          gridline.setAttribute("x1", String(padding.left));
+          gridline.setAttribute("x2", String(width - padding.right));
+          gridline.setAttribute("y1", String(y));
+          gridline.setAttribute("y2", String(y));
+          svg.append(gridline);
+
+          const label = document.createElementNS(svgNamespace, "text");
+          label.setAttribute("class", "chart-axis-label");
+          label.setAttribute("x", String(padding.left - 10));
+          label.setAttribute("y", String(y + 4));
+          label.setAttribute("text-anchor", "end");
+          label.textContent = Math.round(value).toLocaleString();
+          svg.append(label);
+        }
+
+        const polyline = document.createElementNS(svgNamespace, "polyline");
+        polyline.setAttribute("class", "chart-line");
+        polyline.setAttribute("points", coordinates.map(point => `${point.x},${point.y}`).join(" "));
+        svg.append(polyline);
+
+        for (const { x, y, point } of coordinates) {
+          const circle = document.createElementNS(svgNamespace, "circle");
+          circle.setAttribute("class", "chart-point");
+          circle.setAttribute("cx", String(x));
+          circle.setAttribute("cy", String(y));
+          circle.setAttribute("r", "3.5");
+          const title = document.createElementNS(svgNamespace, "title");
+          title.textContent = `${point.date.toLocaleDateString()}: ${formatPrice(point.price)}`;
+          circle.append(title);
+          svg.append(circle);
+        }
+
+        const dateIndexes = points.length <= 5
+          ? points.map((_point, index) => index)
+          : [0, Math.floor((points.length - 1) / 2), points.length - 1];
+        for (const index of dateIndexes) {
+          const label = document.createElementNS(svgNamespace, "text");
+          label.setAttribute("class", "chart-axis-label");
+          label.setAttribute("x", String(coordinates[index].x));
+          label.setAttribute("y", String(height - 12));
+          label.setAttribute("text-anchor", "middle");
+          label.textContent = points[index].date.toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric"
+          });
+          svg.append(label);
+        }
+
+        const count = document.createElement("p");
+        count.className = "listing-count";
+        count.textContent = `${points.length} crop ${points.length === 1 ? "listing" : "listings"} plotted`;
+        line.append(heading, svg, count);
+        chart.append(line);
+      }
+    }
+
+    async function loadPrices() {
+      const chart = document.getElementById("price-chart");
+      chart.replaceChildren();
+      const loading = document.createElement("p");
+      loading.className = "loading-message";
+      loading.textContent = "Loading crop price trends...";
+      chart.append(loading);
+      try {
+        const rows = await apiRequest("/prices/history");
+        renderPrices(rows);
+      } catch (error) {
+        showDashboardError(chart, error);
+      }
+    }
+
+    async function loadOrders() {
+      const body = document.getElementById("orders-list");
+      const empty = document.getElementById("orders-empty");
+      const showBuyer = ["farmer", "admin"].includes(currentUser.role);
+      const isBuyer = currentUser.role === "buyer";
+      document.getElementById("buyer-column").hidden = !showBuyer;
+      body.replaceChildren();
+      empty.hidden = true;
+      try {
+        const orders = await apiRequest("/orders/");
+        if (!orders.length) {
+          empty.hidden = false;
+          return;
+        }
+        for (const order of orders) {
+          const row = document.createElement("tr");
+          const productCell = document.createElement("td");
+          productCell.textContent = order.product_name;
+          row.append(productCell);
+
+          if (showBuyer) {
+            const customerCell = document.createElement("td");
+            const customerName = document.createElement("strong");
+            customerName.textContent = order.buyer_username;
+            const customerDetails = document.createElement("small");
+            customerDetails.textContent = [
+              order.buyer_contact,
+              order.buyer_location
+            ].filter(Boolean).join(" | ");
+            customerCell.append(customerName, document.createElement("br"), customerDetails);
+            row.append(customerCell);
+          }
+
+          const values = [
+            new Date(order.created_at).toLocaleDateString(),
+            String(order.quantity),
+            formatPrice(order.total_price)
+          ];
+          for (const value of values) {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+          }
+          const statusCell = document.createElement("td");
+          const status = document.createElement("span");
+          status.className = `status-pill status-${String(order.status).toLowerCase()}`;
+          status.textContent = order.status;
+          statusCell.append(status);
+
+          if (isBuyer && order.status === "pending") {
+            const statusForm = document.createElement("form");
+            statusForm.className = "order-action-form";
+            const statusSelect = document.createElement("select");
+            statusSelect.className = "order-action-select";
+            statusSelect.setAttribute("aria-label", `Update status for ${order.product_name}`);
+            statusSelect.required = true;
+            statusSelect.add(new Option("Update status...", ""));
+            statusSelect.add(new Option("Delivered", "delivered"));
+            statusSelect.add(new Option("Failed", "failed"));
+            const statusButton = document.createElement("button");
+            statusButton.className = "order-action-button";
+            statusButton.type = "submit";
+            statusButton.textContent = "Save status";
+            statusForm.append(statusSelect, statusButton);
+            statusForm.addEventListener("submit", async event => {
+              event.preventDefault();
+              statusButton.disabled = true;
+              try {
+                await apiRequest(`/orders/${order.id}/status`, {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ status: statusSelect.value })
+                });
+                await loadOrders();
+                dashboardMessage.textContent = "Crop order status updated.";
+                dashboardMessage.classList.add("success");
+              } catch (error) {
+                dashboardMessage.textContent = error.message || "Could not update crop order status.";
+                dashboardMessage.classList.remove("success");
+              } finally {
+                statusButton.disabled = false;
+              }
+            });
+            statusCell.append(statusForm);
+          }
+
+          if (isBuyer && order.status === "delivered") {
+            if (order.seller_rating === null) {
+              const ratingForm = document.createElement("form");
+              ratingForm.className = "order-action-form";
+              const ratingSelect = document.createElement("select");
+              ratingSelect.className = "order-action-select";
+              ratingSelect.setAttribute("aria-label", `Rate the seller for ${order.product_name}`);
+              ratingSelect.required = true;
+              ratingSelect.add(new Option("Rate seller...", ""));
+              for (let rating = 1; rating <= 5; rating += 1) {
+                ratingSelect.add(new Option(`${rating} star${rating === 1 ? "" : "s"}`, String(rating)));
+              }
+              const ratingButton = document.createElement("button");
+              ratingButton.className = "order-action-button";
+              ratingButton.type = "submit";
+              ratingButton.textContent = "Rate seller";
+              ratingForm.append(ratingSelect, ratingButton);
+              ratingForm.addEventListener("submit", async event => {
+                event.preventDefault();
+                ratingButton.disabled = true;
+                try {
+                  await apiRequest(`/orders/${order.id}/rating`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ rating: Number(ratingSelect.value) })
+                  });
+                  await loadOrders();
+                  dashboardMessage.textContent = "Seller rating submitted.";
+                  dashboardMessage.classList.add("success");
+                  await loadProducts();
+                } catch (error) {
+                  dashboardMessage.textContent = error.message || "Could not submit seller rating.";
+                  dashboardMessage.classList.remove("success");
+                } finally {
+                  ratingButton.disabled = false;
+                }
+              });
+              statusCell.append(ratingForm);
+            } else {
+              const ratingDetails = document.createElement("small");
+              ratingDetails.textContent = `Your rating: ${order.seller_rating}/5`;
+              statusCell.append(ratingDetails);
+            }
+          } else if (showBuyer && order.seller_rating !== null) {
+            const ratingDetails = document.createElement("small");
+            ratingDetails.textContent = `Buyer rating: ${order.seller_rating}/5`;
+            statusCell.append(ratingDetails);
+          }
+
+          row.append(statusCell);
+          body.append(row);
+        }
+      } catch (error) {
+        empty.hidden = false;
+        empty.textContent = error.message || "Could not load crop orders.";
+        empty.classList.add("error-state");
+      }
+    }
+
+    function showDashboardError(container, error) {
+      container.replaceChildren();
+      const failure = document.createElement("p");
+      failure.className = "empty-state error-state";
+      failure.textContent = error.message || "Could not load data.";
+      container.append(failure);
+    }
+
+    function openOrderDialog(product) {
+      selectedProduct = product;
+      document.getElementById("order-product-name").textContent = product.name;
+      document.getElementById("order-stock").textContent =
+        `${product.quantity} crop units available · ${formatPrice(product.price)} per listed unit`;
+      const quantityInput = document.getElementById("order-quantity");
+      quantityInput.max = product.quantity;
+      quantityInput.value = "1";
+      orderDialog.showModal();
+    }
+
+    document.getElementById("close-order").addEventListener("click", () => orderDialog.close());
+    orderDialog.addEventListener("click", event => {
+      if (event.target === orderDialog) orderDialog.close();
+    });
+
+    document.getElementById("order-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!selectedProduct) return;
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      const quantity = Number(new FormData(event.currentTarget).get("quantity"));
+      button.disabled = true;
+      try {
+        await apiRequest("/orders/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ product_id: selectedProduct.id, quantity })
+        });
+        orderDialog.close();
+        dashboardMessage.textContent = "Crop order placed successfully.";
+        dashboardMessage.classList.add("success");
+        await loadProducts();
+      } catch (error) {
+        dashboardMessage.textContent = error.message || "Could not place order.";
+        dashboardMessage.classList.remove("success");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    const photoInput = document.getElementById("product-photo");
+    photoInput.addEventListener("change", () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      const file = photoInput.files[0];
+      const preview = document.getElementById("preview-image");
+      const placeholder = document.getElementById("preview-placeholder");
+      if (!file) {
+        preview.hidden = true;
+        placeholder.hidden = false;
+        return;
+      }
+      previewUrl = URL.createObjectURL(file);
+      preview.src = previewUrl;
+      preview.hidden = false;
+      placeholder.hidden = true;
+    });
+
+    document.getElementById("listing-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      dashboardMessage.textContent = "Publishing your crop listing...";
+      dashboardMessage.classList.remove("success");
+      try {
+        await apiRequest("/products/", { method: "POST", body: new FormData(form) });
+        form.reset();
+        document.getElementById("preview-image").hidden = true;
+        document.getElementById("preview-placeholder").hidden = false;
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+        navigateTo("products");
+        dashboardMessage.textContent = "Crop listing published successfully.";
+        dashboardMessage.classList.add("success");
+      } catch (error) {
+        dashboardMessage.textContent = error.message || "Could not publish crop listing.";
+        dashboardMessage.classList.remove("success");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      try {
+        if (accessToken) await apiRequest("/auth/logout", { method: "POST" });
+      } catch (error) {
+        console.error("Could not invalidate server session:", error);
+      } finally {
+        accessToken = null;
+        currentUser = null;
+        dashboard.hidden = true;
+        authSection.hidden = false;
+        document.getElementById("login-form").reset();
+        showAuthForm("login");
+      }
+    });
+  </script>
+</body>
+</html>
