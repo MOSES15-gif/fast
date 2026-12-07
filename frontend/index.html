@@ -274,11 +274,14 @@
     const productList = document.getElementById("product-list");
     const productSearch = document.getElementById("product-search");
     const orderDialog = document.getElementById("order-dialog");
-    const apiBaseUrl =
-      (location.protocol === "file:" ||
-        (["localhost", "127.0.0.1"].includes(location.hostname) && location.port !== "8000"))
-        ? "http://127.0.0.1:8000"
-        : "";
+    const RENDER_API_URL = "https://onrender.com"; // <-- Paste your exact Render URL here (no trailing slash)
+
+    const isLocal =
+      location.protocol === "file:" ||
+      ["localhost", "127.0.0.1"].includes(location.hostname);
+
+    const apiBaseUrl = isLocal ? "http://127.0.0.1:8000" : RENDER_API_URL;
+
     let accessToken = null;
     let currentUser = null;
     let products = [];
