@@ -280,7 +280,9 @@
       location.protocol === "file:" ||
       ["localhost", "127.0.0.1"].includes(location.hostname);
 
-    const apiBaseUrl = isLocal ? "https://fast-wg3l.onrender.com" : RENDER_API_URL;
+    const apiBaseUrl = isLocal
+      ? "http://127.0.0.1:8000"
+      : "https://fast-wg3l.onrender.com";
 
     let accessToken = null;
     let currentUser = null;
@@ -291,7 +293,6 @@
     function apiUrl(path) {
       return `${apiBaseUrl}${path}`;
     }
-
     function assetUrl(path) {
       if (!path) return apiUrl("/agricultural-background.jpg");
       if (/^https?:\/\//i.test(path)) return path;
